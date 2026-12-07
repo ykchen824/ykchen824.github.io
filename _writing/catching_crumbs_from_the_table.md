@@ -6,8 +6,6 @@ keywords: [科幻译文, 特德·姜, Ted Chiang, 席下拾屑, 人类科学之�
 ---
 
 > **面对超人类科学，人类已成“元科学家”。**
->
-> 原作：Ted Chiang，*Catching crumbs from the table*（后易名 *The Evolution of Human Science*），原载于 *Nature* Vol. 405, p. 517（2000 年 6 月 1 日，*Futures* 栏目）。[原文 PDF](https://gwern.net/doc/fiction/science-fiction/2000-chiang.pdf)
 
 距离本刊编辑部最后一次收到原创研究论文，至今已整整二十五年。值此节点，或许正是重提当年那场激辩的恰当时机：当科学探索的前沿早已越过人类所能理解的边界，人类科学家究竟该何去何从？
 
@@ -35,4 +33,4 @@ keywords: [科幻译文, 特德·姜, Ted Chiang, 席下拾屑, 人类科学之�
 
 ---
 
-**原作注**：特德·姜（Ted Chiang）是一位不定期发表作品的科幻作家。本文原载于 *Nature*（《自然》）第 405 卷第 517 页（2000 年 6 月 1 日），后收录于短篇小说集 *Stories of Your Life and Others*（中译《你一生的故事》），并改题为 *The Evolution of Human Science*（《人类科学之演变》）。原文链接：[gwern.net/doc/fiction/science-fiction/2000-chiang.pdf](https://gwern.net/doc/fiction/science-fiction/2000-chiang.pdf)。
+**出处**：Ted Chiang，*Catching crumbs from the table*，原载于 *Nature* Vol. 405, p. 517（2000 年 6 月 1 日，*Futures* 栏目），后收录于短篇集《你一生的故事》（*Stories of Your Life and Others*）并改题为 *The Evolution of Human Science*（《人类科学之演变》）。[原文 PDF](https://gwern.net/doc/fiction/science-fiction/2000-chiang.pdf)
