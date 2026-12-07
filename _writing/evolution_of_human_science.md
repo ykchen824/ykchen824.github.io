@@ -1,5 +1,6 @@
 ---
 title: 席下拾屑（特德·姜）
+redirect_from: /writing/catching_crumbs_from_the_table/
 date: 2026-12-07
 summary: "特德·姜 2000 年发表于《自然》的科幻微小说 Catching crumbs from the table 中文译本：当超人类科学远超人类理解的边界，人类科学家如何转向阐释学，在席下拾取碎屑。"
 keywords: [科幻译文, 特德·姜, Ted Chiang, 席下拾屑, 人类科学之演变, 超人类, 阐释学, Nature Futures]
