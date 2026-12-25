@@ -1,6 +1,6 @@
 ---
 title: 零卡复现 Paint-RL：用 Fireworks 免费微调 GLM 5.3 Flash 学画水彩
-date: 2026-12-26
+date: 2026-12-25
 math: true
 summary: 仅用 Colab CPU 与 Fireworks 免费 Serverless 微调服务，对 GLM 5.3 Flash 跑通 30 步自验证 GRPO 强化学习（总费用仅 0.17 美元：Input 0.09 + Output 0.08）；Serverless Checkpoint Sampling 评测显示 Held-out 综合分从 0.1938 升至 0.2963（Step 20）/ 0.2691（Step 30），编译通过率从 33.3% 翻倍至 60.0%，全程顶分同分率 0.00，并复盘四个实测发现与工程暗坑。
 keywords:
