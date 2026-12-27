@@ -2127,7 +2127,7 @@ main {
 }
 
 .prl-metric-val--warn {
-  color: var(--feature);
+  color: #BF4800;
 }
 
 .prl-metric-lbl {

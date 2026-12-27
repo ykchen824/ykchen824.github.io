@@ -1,6 +1,6 @@
 ---
 title: HackDiscern：用 GRPO 微调轻量模型检测智能体的 Reward Hacking
-date: 2026-12-15
+date: 2026-02-09
 summary: 用免费微调的轻量模型 Inkling-2-Mini 结合多协议 GRPO 强化学习，在零泄漏的 HackBench 1.2 上以 36.7% 检测错误率位列第三、59.8 命令定位 F1 位列第四，并总结出“聚焦窗口定律”与“角色劫持现象”。
 keywords:
   - Reward Hacking
