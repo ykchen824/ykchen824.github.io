@@ -2457,7 +2457,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *:not(.rh-compare):not(.rh-compare *), *::before, *::after { transition: none !important; animation: none !important; }
+  *:not(.rh-compare):not(.rh-compare *):not(.pa-compare):not(.pa-compare *):not(.pb-anim):not(.pb-anim *):not(.pt-anim):not(.pt-anim *):not(.hs-anim):not(.hs-anim *):not(.hw-anim):not(.hw-anim *):not(.hh-anim):not(.hh-anim *):not(.he-anim):not(.he-anim *), *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 @media print {
