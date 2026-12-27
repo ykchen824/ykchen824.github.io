@@ -35,7 +35,6 @@ description: Selected publications by Yongkang Chen on LLM safety and alignment,
       {%- assign safety_count = pubs | where: "topic", "llm-safety" | size -%}
       {%- assign eval_count = pubs | where: "topic", "llm-evaluation" | size -%}
       {%- assign adv_count = pubs | where: "topic", "adversarial" | size -%}
-      {%- assign first_author_count = 0 -%}
       {%- assign ccfa_count = 0 -%}
       {%- assign ccs_count = 0 -%}
       {%- assign acl_count = 0 -%}
@@ -45,8 +44,6 @@ description: Selected publications by Yongkang Chen on LLM safety and alignment,
       {%- assign trustcom_count = 0 -%}
       {%- assign award_count = 0 -%}
       {%- for p in pubs -%}
-        {%- assign first_a = p.authors | split: ", " | first -%}
-        {%- if first_a contains "Yongkang Chen" -%}{%- assign first_author_count = first_author_count | plus: 1 -%}{%- endif -%}
         {%- if p.tags contains "CCF-A" -%}{%- assign ccfa_count = ccfa_count | plus: 1 -%}{%- endif -%}
         {%- if p.venue_short contains "CCS" -%}{%- assign ccs_count = ccs_count | plus: 1 -%}{%- endif -%}
         {%- if p.venue_short contains "ACL" -%}{%- assign acl_count = acl_count | plus: 1 -%}{%- endif -%}
@@ -81,7 +78,6 @@ description: Selected publications by Yongkang Chen on LLM safety and alignment,
             <button class="filter-pill" type="button" data-filter="llm-safety" aria-pressed="false">LLM Safety &amp; Alignment <span class="filter-count">{{ safety_count }}</span></button>
             <button class="filter-pill" type="button" data-filter="llm-evaluation" aria-pressed="false">LLM Evaluation <span class="filter-count">{{ eval_count }}</span></button>
             <button class="filter-pill" type="button" data-filter="adversarial" aria-pressed="false">Adversarial Robustness <span class="filter-count">{{ adv_count }}</span></button>
-            <button class="filter-pill" type="button" data-filter="first-author" aria-pressed="false">First Author <span class="filter-count">{{ first_author_count }}</span></button>
             <button class="filter-pill" type="button" data-filter="ccf-a" aria-pressed="false">CCF-A <span class="filter-count">{{ ccfa_count }}</span></button>
             <button class="filter-pill" type="button" data-filter="award" aria-pressed="false">Best Paper <span class="filter-count">{{ award_count }}</span></button>
           </div>

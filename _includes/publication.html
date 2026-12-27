@@ -5,10 +5,7 @@
 {%- assign pub = include.pub -%}
 {%- assign pub_slug = pub.id | default: pub.title | slugify -%}
 {%- assign author_list = pub.authors | split: ", " -%}
-{%- assign first_author = author_list | first -%}
-{%- assign is_first = false -%}
-{%- if first_author contains "Yongkang Chen" -%}{%- assign is_first = true -%}{%- endif -%}
-<li class="pub-item" id="pub-{{ pub_slug }}" data-topic="{{ pub.topic | default: '' }}" data-tags="{{ pub.tags | join: ',' | escape }}" data-year="{{ pub.year }}"{% if is_first %} data-first-author="true"{% endif %}{% if pub.lang %} lang="{{ pub.lang }}"{% endif %}>
+<li class="pub-item" id="pub-{{ pub_slug }}" data-topic="{{ pub.topic | default: '' }}" data-tags="{{ pub.tags | join: ',' | escape }}" data-year="{{ pub.year }}"{% if pub.lang %} lang="{{ pub.lang }}"{% endif %}>
   <p class="pub-title-line">
     {%- if pub.url -%}
       <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title | escape }}</a>

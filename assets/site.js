@@ -302,11 +302,9 @@
       for (const { item, text } of allItems) {
         const topic = item.dataset.topic || '';
         const tags = (item.dataset.tags || '').toLowerCase();
-        const isFirst = item.dataset.firstAuthor === 'true';
         const matchesFilter =
           activeFilter === 'all' ||
           topic === activeFilter ||
-          (activeFilter === 'first-author' && isFirst) ||
           (activeFilter === 'ccf-a' && tags.includes('ccf-a')) ||
           (activeFilter === 'award' && tags.includes('best paper'));
         const matchesSearch = terms.every((t) => text.includes(t));
