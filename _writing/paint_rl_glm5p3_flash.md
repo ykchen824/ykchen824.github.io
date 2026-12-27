@@ -220,7 +220,7 @@ OpenVerify 提出的 Paint-RL（[Kwok et al., 2026a](#ref-kwok-2026a)；[OpenVer
 </figure>
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3/fig1_hero_gallery.png" alt="Paint-RL 微调后的 GLM 5.3 Flash 生成的 9 幅精选水彩画" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig1_hero_gallery.webp" alt="Paint-RL 微调后的 GLM 5.3 Flash 生成的 9 幅精选水彩画" width="1440" height="1520" loading="lazy" decoding="async" />
   <figcaption>Figure 1. 本地实验前 30 步产出的 9 幅精选 <code>p5.brush</code> 水彩画（均由独立评估器 <code>deepseek-v4p1-flash</code> 评出满分 1.00）。其中珊瑚桃、蓝紫葡萄、炭灰向日葵、蓝紫热气球与天蓝葡萄均出自 Step 30，水彩晕染的层次感与边缘通透度相比早期的 Colab 实验有明显提升。</figcaption>
 </figure>
 
@@ -418,7 +418,7 @@ if len(tok) == 1 and tok in val_map:   # len('>B') == 2 -> 全军覆没！
 举个例子。假设一道题采样了 4 次，2 次编译失败（得 0），1 次编译成功但画得一塌糊涂（$q = 0.40$），1 次画得非常漂亮（$q = 0.85$）。按朴素 GRPO 算下来，这组平均分是 $0.35$，于是那张平庸甚至偏丑的 `q=0.40` 画作竟然拿到了 `+0.13` 的正 Advantage；如果一组里只有 1 张画编译成功，哪怕它画得像团乱麻（$q=0.20$），依然会因为“同行都挂了”拿到 `+0.21` 的强正奖励。
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3/fig5_decoupled_advantage.png" alt="朴素 GRPO Advantage 与解耦加质量门控 Advantage 的对比" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig5_decoupled_advantage.webp" alt="朴素 GRPO Advantage 与解耦加质量门控 Advantage 的对比" width="1440" height="528" loading="lazy" decoding="async" />
   <figcaption>Figure 2. 两种 Advantage 计算方式的直观对比。Case A（两败一平庸一优秀）中，朴素 GRPO 误把平庸画作（q=0.40）推为 +0.13，解耦后回到 −0.01；Case B（三败一低分独苗）中，质量门控把 q=0.20 的退化独苗从 +0.21 压至 −0.11，切断了“只要能跑起来就能涨分”的捷径。</figcaption>
 </figure>
 
@@ -449,7 +449,7 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 | 30 | `step-0030` | `0.5370` | `77.3%` | `0.6944` | 75 |
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3/fig3_colab_vs_local_heldout.png" alt="Colab CPU 与本地 RTX 4050 在前 30 步上的三项核心指标对比" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig3_colab_vs_local_heldout.webp" alt="Colab CPU 与本地 RTX 4050 在前 30 步上的三项核心指标对比" width="1440" height="461" loading="lazy" decoding="async" />
   <figcaption>Figure 3. Colab CPU（<code>lp=0%</code>，<code>60s</code> 超时）与本地 RTX 4050（<code>lp=100%</code>，解耦 PPO）在前 30 步上的并排对比。（注：两者使用不同独立评审与渲染环境，重点看各自趋势：Colab 阶段在 Step 20→30 出现明显的条件质量滑坡 <code>0.582 → 0.449</code>，而本地解耦方案的条件画质始终稳在 <code>0.694</code> 左右。）</figcaption>
 </figure>
 
@@ -458,7 +458,7 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 Figure 4 的画作对比更直观（里面还藏着一个稍后要交代的评测小 bug）：
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3/fig2_before_after.png" alt="Held-out 提示词在 Base (Step 0) 与 Step 30 上的画作并排对比" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig2_before_after.webp" alt="Held-out 提示词在 Base (Step 0) 与 Step 30 上的画作并排对比" width="1440" height="647" loading="lazy" decoding="async" />
   <figcaption>Figure 4. 5 个 Held-out 提示词在 Step 0（上行）与 Step 30（下行）上的最好画作横向对比。<strong>第一列（Golden Sunflower）</strong>最直观地暴露了旧评测预算的盲区：Step 0 只画了一根光秃秃的绿竖线，却因推理链截断被旧 <code>max_tokens=1024</code> 误标为 <code>1.00*</code>；而 Step 30 画出了饱满的金黄向日葵。<strong>第三列（Crimson Rose）</strong>从散落的红圆点与方框变成了分层柔和的水彩红玫瑰。</figcaption>
 </figure>
 
@@ -552,7 +552,7 @@ Figure 4 的画作对比更直观（里面还藏着一个稍后要交代的评�
 </figure>
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3/fig4_full_65step_anatomy.png" alt="Paint-RL 从 Step 1 到 Step 65 的完整动力学解剖：前 30 步健康上升，Step 31 冷 AdamW 续训后陷入重复复读坍缩" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig4_full_65step_anatomy.webp" alt="Paint-RL 从 Step 1 到 Step 65 的完整动力学解剖：前 30 步健康上升，Step 31 冷 AdamW 续训后陷入重复复读坍缩" width="1440" height="891" loading="lazy" decoding="async" />
   <figcaption>Figure 5. 完整 65 步训练动力学解剖（红色虚线为 Step 30 后切换至冷 AdamW 续训的分界线）。左侧健康区间内编译率稳居 70%–93%、截断率低于 10%、Verifier logprob 命中率几乎全程 100%；右侧续训后，截断率升至 87%，编译率坍缩到 0%–3%，平均代码长度从 9,480 字符骤降至 404 字符。</figcaption>
 </figure>
 

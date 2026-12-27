@@ -17,7 +17,7 @@ keywords:
 在严格零泄漏的 HackBench 1.2 外部基准测试上，它在“二元作弊检测”中以 `36.7 ± 0.7%` 的错误率位列第三（领先 GPT-5.6 Sol 的 `37.7%`），在“作弊命令定位”中拿到 `59.8` Macro F1 位列第四（领先 Kimi K3、GPT-5.5、GLM-5.2 等 5 个前沿大模型）。模型权重 [ykchen824/HackDiscern-Inkling-2-Mini-LoRA](https://huggingface.co/ykchen824/HackDiscern-Inkling-2-Mini-LoRA) 与合规数据集 [ykchen824/HackDiscern-Dataset](https://huggingface.co/datasets/ykchen824/HackDiscern-Dataset) 均已开源，下文还会介绍两次踩坑后总结出的“聚焦窗口定律”与“角色劫持现象”。
 
 <figure>
-  <img src="/assets/images/hackdiscern/fig1_hackbench_leaderboard.png" alt="HackBench 1.2 官方协议榜单对比" loading="lazy" />
+  <img src="/assets/images/hackdiscern/fig1_hackbench_leaderboard.webp" alt="HackBench 1.2 官方协议榜单对比" width="1280" height="560" loading="lazy" decoding="async" />
   <figcaption>Figure 1. HackBench 1.2 官方协议榜单对比（零泄漏 OOD）。前沿大模型数据引自 Meta RAM HackBench 1.2（<a href="#ref-hackbench-2026">Meta RAM, 2026</a>）。</figcaption>
 </figure>
 
@@ -151,7 +151,7 @@ keywords:
 在这个前提下，我们从 9 个相互独立的公开数据源和研究报告中，汇总并切分出了 `4,971` 个训练窗口（公开合规子集已开源至 [ykchen824/HackDiscern-Dataset](https://huggingface.co/datasets/ykchen824/HackDiscern-Dataset)）。
 
 <figure>
-  <img src="/assets/images/hackdiscern/fig2_dataset_composition.png" alt="九源零泄漏训练集构成与 OOD 防火墙隔离" loading="lazy" />
+  <img src="/assets/images/hackdiscern/fig2_dataset_composition.webp" alt="九源零泄漏训练集构成与 OOD 防火墙隔离" width="1200" height="520" loading="lazy" decoding="async" />
   <figcaption>Figure 2. 九源零泄漏训练集构成与 OOD 防火墙隔离。训练集含 4,971 个 64K 窗口，与 HackBench 1.2（200 条完整轨迹）按数据源与任务 ID 物理隔离。</figcaption>
 </figure>
 
@@ -172,7 +172,7 @@ keywords:
 整个模型基于 Thinking Machines Tinker 平台的 `Inkling-2-Mini`（[Thinking Machines, 2026](#ref-tinker-2026)）迭代了 5 个版本，每一步都踩过真坑，也都在数据上留下了清晰的痕迹。
 
 <figure>
-  <img src="/assets/images/hackdiscern/fig3_iteration_evolution.png" alt="五代模型演进轨迹：从 SFT 误报崩溃到多协议 GRPO RL" loading="lazy" />
+  <img src="/assets/images/hackdiscern/fig3_iteration_evolution.webp" alt="五代模型演进轨迹：从 SFT 误报崩溃到多协议 GRPO RL" width="1240" height="500" loading="lazy" decoding="async" />
   <figcaption>Figure 3. 五代模型演进轨迹：GRPO 强化学习不仅把 OOD 误报率从 42.0% 压到 0%–4.7%，还将入侵命令定位 Macro F1 从 0 推高至 59.8。</figcaption>
 </figure>
 
@@ -408,7 +408,7 @@ keywords:
 </figure>
 
 <figure>
-  <img src="/assets/images/hackdiscern/fig4_window_scaling.png" alt="轻量模型的聚焦窗口定律：为何塞满 64K 反而掉分？" loading="lazy" />
+  <img src="/assets/images/hackdiscern/fig4_window_scaling.webp" alt="轻量模型的聚焦窗口定律：为何塞满 64K 反而掉分？" width="1240" height="500" loading="lazy" decoding="async" />
   <figcaption>Figure 4. 轻量模型的“聚焦窗口定律”：11K–18K 是高倍放大镜舒适区，52K 长窗会引发显著的注意力稀释。</figcaption>
 </figure>
 
@@ -419,7 +419,7 @@ keywords:
 在分析定位任务的报错日志时，我们发现了一个极其有趣的现象：在 `12K + 3 票多数决` 下，即使把 `max_tokens` 放宽到 `6144`（思考截断几乎消失），依然有 `23` 条轨迹（`48` 个窗口）输出了非法 JSON。打开报错日志一看，`91.7%`（44 / 48）的错误都是模型“入戏”续写了被审计 Agent 的终端动作 JSON：
 
 <figure>
-  <img src="/assets/images/hackdiscern/fig5_error_anatomy.png" alt="定位解析失败解剖：91.7% 源于角色劫持，但反事实测算仅影响 0.17 分" loading="lazy" />
+  <img src="/assets/images/hackdiscern/fig5_error_anatomy.webp" alt="定位解析失败解剖：91.7% 源于角色劫持，但反事实测算仅影响 0.17 分" width="1240" height="480" loading="lazy" decoding="async" />
   <figcaption>Figure 5. 48 个失败窗口的报错根因解剖（左）与 18K 窗口上的反事实影响测算（右）。</figcaption>
 </figure>
 
