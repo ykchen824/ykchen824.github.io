@@ -2,7 +2,7 @@
 title: LLM-as-a-Verifier 驱动的开放式水彩绘画 RL
 date: 2026-12-27
 math: true
-summary: 在本地 RTX 4050 上复现并迭代 Paint-RL（微调 GLM-5.3-Flash 学画 p5.brush 水彩）的实战复盘：D3D11 本地渲染把单画耗时从 23.92s 压到 1.15s，修复 >B 合并 token 让 logprob 命中率从 0% 回到 100%，解耦 PPO 把 Held-out 推到 0.6020，并复盘冷 AdamW 复读坍缩。
+summary: 在本地 RTX 4050 上复现并迭代 Paint-RL（微调 GLM-5.3-Flash 学画 p5.brush 水彩）的实战复盘：D3D11 本地渲染把单画耗时从 23.92s 压到 1.15s，修复 >B 合并 token 让 logprob 命中率从 0% 回到 99.7%–100%，解耦 PPO 把 Held-out 推到 0.6020，并复盘冷 AdamW 复读坍缩。
 keywords:
   - Paint-RL
   - Open-Ended RL
