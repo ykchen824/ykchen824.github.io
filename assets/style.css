@@ -1929,7 +1929,7 @@ main {
 }
 
 .post-body figure {
-  margin: 1.75rem 0 2rem;
+  margin: 1.85rem 0 2.15rem;
   padding: 0;
 }
 
@@ -1948,6 +1948,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(26, 21, 22, 0.04);
 }
 
 .post-body figcaption {
@@ -1988,6 +1989,102 @@ main {
 
 .post-body .highlight { margin: 1.4em 0; }
 .post-body .highlight pre { margin: 0; }
+
+/* Inline code tokens */
+.post-body :not(pre) > code {
+  padding: 0.1em 0.36em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-soft);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.86em;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Editorial three-line (booktabs) tables */
+.post-body table {
+  width: 100%;
+  margin: 1.6rem 0 1.85rem;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-body th,
+.post-body td {
+  padding: 0.62rem 0.82rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body thead th {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--border-2);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.post-body tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.post-body tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.post-body th[style*="text-align: right"],
+.post-body td[style*="text-align: right"] {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.post-body tbody td:first-child {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* Compact 4-column editorial KPI / key findings strip */
+.prl-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 1.9rem;
+}
+
+.prl-metric {
+  padding: 0.82rem 0.9rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.prl-metric-val {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.prl-metric-val--warn {
+  color: var(--feature);
+}
+
+.prl-metric-lbl {
+  margin-top: 0.3rem;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--muted-strong);
+}
 
 /* MathJax: keep formulas from being re-wrapped by overflow-wrap on .post-body,
    and let long display equations scroll sideways instead of widening the page. */
@@ -2035,12 +2132,12 @@ main {
 }
 
 .post-body blockquote {
-  margin: 1.4em 0;
-  padding: 0.35rem 0 0.35rem 1rem;
-  border-left: 2.5px solid var(--accent-bright);
+  margin: 1.5em 0;
+  padding: 0.85rem 1.2rem;
+  border-left: 3px solid var(--accent-bright);
   color: var(--muted-strong);
   background: var(--surface-soft);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 .post-body blockquote p:last-child { margin-bottom: 0; }
@@ -2342,6 +2439,14 @@ main {
 
   .pub-search-field { max-width: none; }
   .writing-search { grid-template-columns: minmax(0, 1fr); }
+  .post-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prl-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .post-nav { grid-template-columns: 1fr; }
   .post-nav-next { grid-column: auto; text-align: left; }
   .footer-inner { justify-content: center; text-align: center; }
