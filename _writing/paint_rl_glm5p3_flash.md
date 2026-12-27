@@ -16,7 +16,7 @@ keywords:
 
 > **写在前面**：OpenVerify 提出的 **Paint-RL**（[Kwok et al., 2026a](#ref-kwok-2026a); [OpenVerify AI, 2026](#ref-paint-rl-2026)）将 **LLM-as-a-Verifier**（[Kwok et al., 2026b](#ref-kwok-2026b)）接入强化学习循环——让多模态推理模型 **GLM 5.3 Flash**（[Zhipu AI, 2026](#ref-zai-2026)）编写 `p5.brush` JavaScript 代码绘制水彩画，渲染后再由同一个模型充当 20 级（`A`–`T`）细粒度自验证器两两比稿打分、驱动策略更新。整个实验的云端 LoRA 微调与采样均托管在 Fireworks AI 的免费 Serverless 训练服务（[Fireworks AI, 2026](#ref-fireworks-2026)）上，无需租用云端 GPU。
 >
-> 最初在 Colab CPU 上跑通的 30 步初版实验（v1）虽然把编译通过率从 `33.3%` 拉到了 `60.0%`，却留下了一串让人心里痒痒的悬念——为什么日志里 `lp` 全程是 `0.00`？为什么编译率还在涨、单张画质却在掉？为什么复杂一点的向日葵永远卡在超时线上？于是我把渲染与编排搬回了本地的 **Windows + 24 核 CPU + RTX 4050**，准备把这些问题一个个掘地三尺。没想到这一掘，不仅真的把 **logprob 命中率拉到了 `100%`、Held-out 分数推到了 `0.6020`（编译率 `86.7%`）**，还在 Step 31 之后亲眼撞上了一场教科书级别的**重复复读坍缩（Repetition Collapse）**。这篇文章想把这段从排障、起飞到失稳复盘的技术细节，按时间顺序娓娓道来。
+> 最初在 Colab CPU 上跑通的 30 步实验虽然把编译通过率从 `33.3%` 拉到了 `60.0%`，却留下了一串让人心里痒痒的悬念——为什么日志里 `lp` 全程是 `0.00`？为什么编译率还在涨、单张画质却在掉？为什么复杂一点的向日葵永远卡在超时线上？于是我把渲染与编排搬回了本地的 **Windows + 24 核 CPU + RTX 4050**，准备把这些问题一个个掘地三尺。没想到这一掘，不仅真的把 **logprob 命中率拉到了 `100%`、Held-out 分数推到了 `0.6020`（编译率 `86.7%`）**，还在 Step 31 之后亲眼撞上了一场教科书级别的**重复复读坍缩（Repetition Collapse）**。这篇文章想把这段从排障、起飞到失稳复盘的技术细节，按时间顺序娓娓道来。
 
 <div class="prl-metrics tex2jax_ignore" aria-label="核心实验指标">
   <div class="prl-metric">
@@ -38,13 +38,13 @@ keywords:
 </div>
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3_v2/fig1_hero_gallery.png" alt="Paint-RL v2 微调后的 GLM 5.3 Flash 生成的 9 幅精选水彩画" loading="lazy" />
-  <figcaption>Figure 1. 本地 v2 实验前 30 步产出的 9 幅精选 <code>p5.brush</code> 水彩画（均由独立评估器 <code>deepseek-v4p1-flash</code> 评出满分 1.00）。其中珊瑚桃、蓝紫葡萄、炭灰向日葵、蓝紫热气球与天蓝葡萄均出自 Step 30——水彩晕染的层次感与边缘通透度相比初版实验（v1）有了肉眼可见的跃迁。</figcaption>
+  <img src="/assets/images/paint_rl_glm5p3/fig1_hero_gallery.png" alt="Paint-RL 微调后的 GLM 5.3 Flash 生成的 9 幅精选水彩画" loading="lazy" />
+  <figcaption>Figure 1. 本地实验前 30 步产出的 9 幅精选 <code>p5.brush</code> 水彩画（均由独立评估器 <code>deepseek-v4p1-flash</code> 评出满分 1.00）。其中珊瑚桃、蓝紫葡萄、炭灰向日葵、蓝紫热气球与天蓝葡萄均出自 Step 30——水彩晕染的层次感与边缘通透度相比早期的 Colab 实验有了肉眼可见的跃迁。</figcaption>
 </figure>
 
-## 一、先从初版 Colab 实验留下的两条线索说起
+## 一、先从早期 Colab 实验留下的两条线索说起
 
-回到初版 Colab 实验（v1，30 步 GRPO）的日志，有两行数字越看越不对劲。
+回到最初那轮 Colab 实验（30 步 GRPO）的日志，有两行数字越看越不对劲。
 
 第一行是评测表：从 Step 20 到 Step 30，编译通过率明明从 `53.3%` 涨到了 `60.0%`，综合分却从 `0.2963` 滑回 `0.2691`。把 `总分 ÷ 编译率` 拆开一看，**编译成功画作的条件均分从 `0.582` 一路掉到了 `0.449`**，同时生成代码的平均长度从 `4,358` 字符缩水到 `3,184` 字符。打开失败样本的报错文本，真相几乎写在脸上：
 
@@ -76,7 +76,7 @@ Uncaught SyntaxError: Failed to execute 'write' on 'Document': missing )
 
 渲染通了以后，我去排查第二个老问题：为什么 `GLM 5.3 Flash` 的自验证始终返回 `used_logprobs=False`？
 
-第一步很快发现：OpenAI 兼容视觉端点默认 `--max-logprobs` 上限是 `5`，初版代码直接请求 `top_logprobs=20` 会触发 HTTP 400，被兜底逻辑静默降级成了 `logprobs=False`。于是我把请求上限改成 `5`，并加上了 `5 → 2 → None` 的显式阶梯回退。
+第一步很快发现：OpenAI 兼容视觉端点默认 `--max-logprobs` 上限是 `5`，最初直接请求 `top_logprobs=20` 会触发 HTTP 400，被兜底逻辑静默降级成了 `logprobs=False`。于是我把请求上限改成 `5`，并加上了 `5 → 2 → None` 的显式阶梯回退。
 
 可当我兴冲冲地重跑 smoke test，看到的日志却让人更困惑了：
 
@@ -116,16 +116,16 @@ if len(tok) == 1 and tok in val_map:   # len('>B') == 2 -> 全军覆没！
 
 ## 三、给 Advantage 做“解耦手术”：别让烂画搭“能编译”的顺风车
 
-在初版实验（v1）里，我们用的是最朴素的组内中心化：先算复合奖励 $R_i = 0.05 c_i + 0.05 l_i + 0.90 q_i$（其中 $c_i \in \{0, 1\}$ 为编译门控：代码无报错、调用至少 3 种不同的 `brush.*` 绘图函数且画布非空白；$l_i \in \{0, 1\}$ 表示代码长度落在 `[300, 8000]` 字符区间；$q_i \in [0, 1]$ 为组内两两循环赛得到的自验证画质分），再直接减去组内均值 $R_i - \bar{R}$。这在编译率很高时没问题，但在早期（编译率只有 30%–60%）却会悄悄引入一种**Advantage 污染**：
+在早期的 Colab 实验里，我们用的是最朴素的组内中心化：先算复合奖励 $R_i = 0.05 c_i + 0.05 l_i + 0.90 q_i$（其中 $c_i \in \{0, 1\}$ 为编译门控：代码无报错、调用至少 3 种不同的 `brush.*` 绘图函数且画布非空白；$l_i \in \{0, 1\}$ 表示代码长度落在 `[300, 8000]` 字符区间；$q_i \in [0, 1]$ 为组内两两循环赛得到的自验证画质分），再直接减去组内均值 $R_i - \bar{R}$。这在编译率很高时没问题，但在早期（编译率只有 30%–60%）却会悄悄引入一种**Advantage 污染**：
 
 假设一道题采样了 4 次，2 次编译失败（得 0），1 次编译成功但画得一塌糊涂（$q = 0.40$），1 次画得非常漂亮（$q = 0.85$）。按朴素 GRPO 算下来，这组平均分是 $0.35$，于是那张**平庸甚至偏丑的 `q=0.40` 画作竟然拿到了 `+0.13` 的正 Advantage**！如果一组里只有 1 张画编译成功，哪怕它画得像团乱麻（$q=0.20$），依然会因为“同行都挂了”拿到 **`+0.21`** 的强正奖励。
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3_v2/fig5_decoupled_advantage.png" alt="朴素 GRPO Advantage 与解耦加质量门控 Advantage 的对比" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig5_decoupled_advantage.png" alt="朴素 GRPO Advantage 与解耦加质量门控 Advantage 的对比" loading="lazy" />
   <figcaption>Figure 2. 两种 Advantage 计算方式的直观对比。Case A（两败一平庸一优秀）中，朴素 GRPO 误把平庸画作（q=0.40）推为 +0.13，解耦后精准归位到 −0.01；Case B（三败一低分独苗）中，质量门控把 q=0.20 的退化独苗从 +0.21 压至 −0.11，切断了“只要能跑起来就能涨分”的捷径。</figcaption>
 </figure>
 
-在 v2 里，我把 Advantage 明确拆成了两笔账来算：
+重构本地训练管线时，我把 Advantage 明确拆成了两笔账来算：
 
 $$a_i^{\text{comp}} = w_c \cdot \Big((c_i - \bar{c}) + \lambda_l (l_i - \bar{l})\Big)$$
 
@@ -134,7 +134,7 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 其中 $w_c = 0.25$、$w_q = 0.75$、$\lambda_l = 0.30$、$\alpha_{\text{solo}} = 0.50$。有三个细节在实操里非常关键：
 
 1. **画质优势只在编译成功的子集 $\mathcal{C}$ 内中心化**：这样“能编译”归编译管，“画得好不好”只在能渲染出来的画之间比高下，互不串味。
-2. **独苗不再盲填 `0.5`**：初版代码里只要 $\lvert \mathcal{C} \rvert = 1$ 就硬编码 `score = 0.5`（第 2、6、7、8、21 步日志里满屏 `sc=0.500`）。现在改成调用单图 20 级 A–T logprob 评分器（`score_single`），拿到真实绝对分后再与 `0.5` 作差。
+2. **独苗不再盲填 `0.5`**：早期实现里只要 $\lvert \mathcal{C} \rvert = 1$ 就硬编码 `score = 0.5`（第 2、6、7、8、21 步日志里满屏 `sc=0.500`）。现在改成调用单图 20 级 A–T logprob 评分器（`score_single`），拿到真实绝对分后再与 `0.5` 作差。
 3. **质量门控（Quality Gate）**：如果某张编译成功的画得分低于 `0.35`，强制把它的编译正优势截断为 `min(0.0, c_adv)`——防止模型在后期同行截断时靠输出退化涂鸦骗分。
 
 算法底座也同步升级了三处：
@@ -157,8 +157,8 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 | 30 | `step-0030` | `0.5370` | `77.3%` | `0.6944` | 75 |
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3_v2/fig3_v1_vs_v2_heldout.png" alt="Paint-RL v1 (Colab CPU) 与 v2 (Local RTX 4050) 在前 30 步上的三项核心指标对比" loading="lazy" />
-  <figcaption>Figure 3. v1（Colab CPU，<code>lp=0%</code>，<code>60s</code> 超时）与 v2（本地 RTX 4050，<code>lp=100%</code>，解耦 PPO）在前 30 步上的并排对比。（注：两者使用不同独立评审与渲染环境，重点看各自趋势：v1 在 Step 20→30 出现明显的条件质量滑坡 <code>0.582 → 0.449</code>，而 v2 的条件画质始终稳在 <code>0.694</code> 左右。）</figcaption>
+  <img src="/assets/images/paint_rl_glm5p3/fig3_colab_vs_local_heldout.png" alt="Colab CPU 与本地 RTX 4050 在前 30 步上的三项核心指标对比" loading="lazy" />
+  <figcaption>Figure 3. Colab CPU（<code>lp=0%</code>，<code>60s</code> 超时）与本地 RTX 4050（<code>lp=100%</code>，解耦 PPO）在前 30 步上的并排对比。（注：两者使用不同独立评审与渲染环境，重点看各自趋势：Colab 阶段在 Step 20→30 出现明显的条件质量滑坡 <code>0.582 → 0.449</code>，而本地解耦方案的条件画质始终稳在 <code>0.694</code> 左右。）</figcaption>
 </figure>
 
 在训练集上，编译通过率从 Step 1 的 `63%` 一路飙到 `90%–93%`，**截断率几乎全程为 `0%`–`3%`**，单步耗时也从 Colab 的 `532s`（且只有 `16` 条样本）压到了 **`~360s`（`30` 条样本，单条吞吐提升近 3 倍）**。
@@ -166,24 +166,24 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 更让我欣慰的是 **Figure 4** 里的画作对比（尽管这里也藏着一个我们马上要坦白交代的评测小 bug）：
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3_v2/fig2_before_after.png" alt="Held-out 提示词在 Base (Step 0) 与 Step 30 上的画作并排对比" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig2_before_after.png" alt="Held-out 提示词在 Base (Step 0) 与 Step 30 上的画作并排对比" loading="lazy" />
   <figcaption>Figure 4. 5 个 Held-out 提示词在 Step 0（上行）与 Step 30（下行）上的最好画作横向对比。<strong>第一列（Golden Sunflower）</strong>最直观地暴露了旧评测预算的盲区：Step 0 只画了一根光秃秃的绿竖线，却因推理链截断被旧 <code>max_tokens=1024</code> 误标为 <code>1.00*</code>；而 Step 30 画出了完整饱满的金黄向日葵。<strong>第三列（Crimson Rose）</strong>从散落的红圆点与方框蜕变为柔美分层的水彩红玫瑰。</figcaption>
 </figure>
 
-坦诚交代那个评测 bug：**`deepseek-v4p1-flash` 的思维链很长，当时我们沿用了 `evaluator_max_tokens=1024`，导致 `failed_frac` 高达 `61%–71%`**（许多没输出 `<score>` 标签的调用被回退到了 `0.5` 或未计入均值）。第一行左图里，Base 只画了一根绿线却显示 `eval=1.00`，就是小样本 + 截断放大了噪声。好在 `step-0000` 到 `step-0030` 全部渲染好的 PNG 都完整保存在本地，后续只需把 `evaluator_max_tokens` 提到 `4096` 离线重打分即可修正，完全不需要重新采样。
+坦诚交代那个评测 bug：**`deepseek-v4p1-flash` 的思维链很长，当时我们沿用了 `evaluator_max_tokens=1024`，导致 `failed_frac` 高达 `61%–71%`**（许多没输出 `<score>` 标签的调用被回退到了 `0.5` 或未计入均值）。第一列上图中，Base 只画了一根绿线却显示 `eval=1.00`，就是小样本 + 截断放大了噪声。好在 `step-0000` 到 `step-0030` 全部渲染好的 PNG 都完整保存在本地，后续只需把 `evaluator_max_tokens` 提到 `4096` 离线重打分即可修正，完全不需要重新采样。
 
 ## 五、Step 31 之后的失稳复盘：一次教科书级的重复复读坍缩
 
 本来故事到这里可以完美收官了，但我想继续推到 80 步，看看画质还能不能再上一个台阶——然后就接连撞上了四堵墙，也把整个工程最值钱的教训全撞了出来。
 
 <figure>
-  <img src="/assets/images/paint_rl_glm5p3_v2/fig4_full_65step_anatomy.png" alt="Paint-RL v2 从 Step 1 到 Step 65 的完整动力学解剖：前 30 步健康上升，Step 31 冷 AdamW 续训后陷入重复复读坍缩" loading="lazy" />
+  <img src="/assets/images/paint_rl_glm5p3/fig4_full_65step_anatomy.png" alt="Paint-RL 从 Step 1 到 Step 65 的完整动力学解剖：前 30 步健康上升，Step 31 冷 AdamW 续训后陷入重复复读坍缩" loading="lazy" />
   <figcaption>Figure 5. 完整 65 步训练动力学解剖（红色虚线为 Step 30 后切换至冷 AdamW 续训的分界线）。左侧健康区间内编译率稳居 70%–93%、截断率低于 10%、Verifier logprob 命中率几乎全程 100%；右侧续训后，截断率一路飙升至 87%，编译率坍缩到 0%–3%，平均代码长度从 9,480 字符断崖式跌至 404 字符。</figcaption>
 </figure>
 
 ### 1. raw-sum RL loss 叠加超长批次，一脚踩进 `APITimeoutError`
 
-把视线拉到 **Figure 5(d)** 紫色曲线的最后一点：从 Step 1 到 Step 31，生成代码的平均长度从 `4,491` 字符一路爬到了 **`9,480` 字符**，`length_ok` 暴跌至 `23.3%`。原因藏在训练 API 的 `optim_step` 默认行为里：
+把视线拉到 **Figure 5(d)** 左侧酒红曲线的最后一点：从 Step 1 到 Step 31，生成代码的平均长度从 `4,491` 字符一路爬到了 **`9,480` 字符**，`length_ok` 暴跌至 `23.3%`。原因藏在训练 API 的 `optim_step` 默认行为里：
 
 > RL 的损失函数返回的是 **raw sum**（按 token 求和）而不是均值；如果不显式传入 `grad_accumulation_normalization="num_loss_tokens"`，长序列天然会拿到成倍放大的梯度权重。
 
@@ -240,7 +240,7 @@ RuntimeError: Control-plane checkpoint operations require a provisioned trainer.
 
 ## 六、如果从零再跑一次，我会带走什么经验？
 
-把从初版 Colab（v1）到本地 RTX 4050（v2）踩过的所有坑，压缩成一张最实在的工程清单：
+把从 Colab 迁到本地 RTX 4050 一路踩过的所有坑，压缩成一张最实在的工程清单：
 
 | 环节 | 最容易踩的坑 | 实测有效的解法 |
 | --- | --- | --- |
