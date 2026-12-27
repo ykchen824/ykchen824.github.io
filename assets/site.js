@@ -95,9 +95,9 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < maxDist2) {
             const d = Math.sqrt(d2);
-            const fade = (1 - d / maxDist) * 0.06 * edgeAlphaForX(a.x, b.x);
-            ctx.strokeStyle = `rgba(0, 113, 227, ${fade.toFixed(4)})`;
-            ctx.lineWidth = 0.85;
+            const fade = (1 - d / maxDist) * 0.032 * edgeAlphaForX(a.x, b.x);
+            ctx.strokeStyle = `rgba(29, 29, 31, ${fade.toFixed(4)})`;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -107,8 +107,8 @@
       }
 
       for (const n of nodes) {
-        const alpha = 0.11 * edgeAlphaForX(n.x, n.x);
-        ctx.fillStyle = `rgba(0, 113, 227, ${alpha.toFixed(4)})`;
+        const alpha = 0.055 * edgeAlphaForX(n.x, n.x);
+        ctx.fillStyle = `rgba(29, 29, 31, ${alpha.toFixed(4)})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
