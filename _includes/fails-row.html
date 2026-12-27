@@ -8,13 +8,13 @@
     <p class="incident-meta">
       <time datetime="{{ report_date }}">{{ report_date }}</time>
       {%- if report.model %}
-      <span class="incident-chip incident-chip--feature">{{ report.model | escape }}</span>
+      <span class="incident-chip">{{ report.model | escape }}</span>
       {%- endif %}
       {%- if report.setting %}
       <span class="incident-chip">{{ report.setting | escape }}</span>
       {%- endif %}
       {%- if report.category %}
-      <span class="incident-chip">{{ report.category | escape }}</span>
+      <span class="incident-chip incident-chip--feature">{{ report.category | escape }}</span>
       {%- endif %}
       <span{% if report_verification == '待核验' %} class="incident-unverified"{% else %} class="incident-chip"{% endif %}>{{ report_verification | escape }}</span>
     </p>

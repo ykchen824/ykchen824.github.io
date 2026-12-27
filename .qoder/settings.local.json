@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm list:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(ls -la \"D:/nodejs/node_modules/@tencent-ai/\" 2>&1; icacls \"D:\\\\\\\\nodejs\\\\\\\\node_modules\\\\\\\\@tencent-ai\" 2>&1)",
+      "Bash(net session >/dev/null 2>&1 && echo ADMIN || echo NOT_ADMIN; icacls \"D:\\\\\\\\nodejs\" 2>&1 | head -5; ls \"D:/nodejs\" | head -20)",
+      "Bash(powershell -NoProfile -Command \"$p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/c','npm uninstall -g @tencent-ai/codebuddy-code' -Verb RunAs -Wait -PassThru; Write-Output \\('ExitCode=' + $p.ExitCode\\)\")",
+      "Bash(powershell -NoProfile -Command '$p = Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c\",\"npm uninstall -g @tencent-ai/codebuddy-code\" -Verb RunAs -Wait -PassThru; Write-Output \\(\"ExitCode=\" + $p.ExitCode\\)')",
+      "Bash(npm list -g; ls \"D:/nodejs\" | grep -i codebuddy; ls \"D:/nodejs/node_modules/@tencent-ai\" 2>&1)",
+      "Bash(head -n 12 _fails/*.md; grep -n \"fails\" -A 6 _config.yml)",
+      "Bash(which bundle jekyll ruby python 2>&1; ls Gemfile* _site 2>&1 | head -20)",
+      "Bash(ls -la \"C:/Users/voy/.gemini/antigravity-cli/brain/6f2ba842-9580-4d37-8cb8-3a6d50f23c7b/scratch/\" 2>&1; ls \"C:/Users/voy/.gemini/antigravity-cli/brain/\" 2>&1; python -c \"import liquid; print\\(liquid.__file__\\)\" 2>&1; python -c \"import markdown; print\\(markdown.__file__\\)\" 2>&1)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:8765/fails/ ; head -n 30 \"C:/Users/voy/.gemini/antigravity-cli/brain/6f2ba842-9580-4d37-8cb8-3a6d50f23c7b/scratch/preview.py\")",
+      "Bash(python:*)",
+      "Bash(curl:*)",
+      "Bash(grep -n \"incident-chip\\\\|incident-unverified\\\\|fails-row\\\\|blockquote\" \"C:/Users/voy/.gemini/antigravity-cli/brain/6f2ba842-9580-4d37-8cb8-3a6d50f23c7b/scratch/preview.py\")",
+      "Read(//c/Users/voy/.gemini/antigravity-cli/brain/6f2ba842-9580-4d37-8cb8-3a6d50f23c7b/scratch/**)"
+    ]
+  }
+}

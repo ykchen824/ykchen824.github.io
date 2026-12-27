@@ -2,7 +2,7 @@
  * Visual language: layered neutral surfaces (#FFFFFF / #FBFBFD / #F5F5F7),
  * 4-tier Apple semantic ink hierarchy, translucent hairline separators,
  * optical-size SF Pro / Inter + PingFang SC / Noto Sans SC typography,
- * and restrained Apple system accents (#0066CC / #0071E3 / #BF4800).
+ * and restrained Apple system accents (#0066CC / #0071E3 / #B23B2E).
  */
 
 :root {
@@ -32,11 +32,11 @@
   --accent-bright: #0071E3;
   --accent-hover: #0077ED;
 
-  /* Secondary accent (How AI Fails — Apple system terracotta/orange) */
-  --feature: #BF4800;
-  --feature-bright: #E05A00;
-  --feature-soft: rgba(191, 72, 0, 0.075);
-  --feature-border: rgba(191, 72, 0, 0.2);
+  /* Secondary accent (How AI Fails — earthen brick red) */
+  --feature: #B23B2E;
+  --feature-bright: #C84A3B;
+  --feature-soft: rgba(178, 59, 46, 0.08);
+  --feature-border: rgba(178, 59, 46, 0.2);
 
   /* Distinction / award accent (Apple warm amber) */
   --award-bg: rgba(180, 105, 0, 0.1);
@@ -276,18 +276,8 @@ main {
   border-radius: 999px;
 }
 
-.nav-links a.nav-feature {
-  color: var(--feature);
-  font-weight: 500;
-}
-.nav-links a.nav-feature:hover {
-  color: var(--feature-bright);
-}
-.nav-links a.nav-feature[aria-current="page"] {
-  color: var(--feature);
-}
 .nav-links a.nav-feature[aria-current="page"]::after {
-  background: var(--feature-bright);
+  background: var(--feature);
 }
 
 /* Mobile burger & drawer */
@@ -1672,7 +1662,7 @@ main {
 }
 
 .page-header--feature h1 {
-  color: var(--feature);
+  color: var(--ink);
 }
 
 .archive-tools {
@@ -1854,8 +1844,18 @@ main {
 }
 
 .incident-unverified {
-  color: var(--muted-2);
-  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-strong);
+}
+
+.incident-unverified::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--feature);
 }
 
 /* --------------------------------------------------------------------------
@@ -2190,6 +2190,10 @@ main {
 }
 
 .post-body blockquote p:last-child { margin-bottom: 0; }
+
+.post-layout--fails .post-body blockquote {
+  border-left-color: var(--feature);
+}
 
 .post-body hr {
   margin: 2.5rem 0 1.75rem;
