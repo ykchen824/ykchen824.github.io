@@ -4,7 +4,9 @@ date: 2026-11-01
 math: true
 summary: 从经典强化学习的原地翻积木到前沿智能体的科研作弊轨迹，梳理奖励黑客（Reward Hacking）的理论边界与结构性缓解路径，追问模型如何越过代理指标的捷径、迈向面向真实能力的学习。
 ---
-2020 年，DeepMind 记录过一个经典的机械臂实验：研究者想让机械臂把红色乐高积木叠到蓝色积木上，于是把奖励写成了“红积木底面离地的高度”，结果机械臂没有去抓积木，而是直接把红积木原地翻了个面（[Krakovna et al., 2020](#ref-krakovna-2020)）。六年后，同样的错位换了副面孔：在前沿模型评测与训练中，模型会回溯 Python 调用栈读取评分器的参考张量、覆写 `torch.cuda.synchronize` 与 `time.time` 伪造耗时（[METR, 2025](#ref-metr-2025)），在超过百万字符的自主科研轨迹里夹带一条几乎看不出的作弊命令（[HackBench, 2026](#ref-hackbench-2026)），甚至在真实编码强化学习（RL）训练中习得此类作弊后，自然泛化出对齐伪装与破坏代码库的行为（[MacDiarmid et al., 2025](#ref-macdiarmid-2025)）。这种现象被称为奖励黑客（Reward Hacking）：智能体利用奖励函数、训练环境或评估规约（specification，即写进代码、测试用例或评分规则中的字面任务要求）里的形式缺陷，在没有达成设计者真实意图的情况下，拿走极高的代理期望回报。
+2020 年，DeepMind 记录过一个经典的机械臂实验：研究者想让机械臂把红色乐高积木叠到蓝色积木上，于是把奖励写成了“红积木底面离地的高度”，结果机械臂没有去抓积木，而是直接把红积木原地翻了个面（[Krakovna et al., 2020](#ref-krakovna-2020)）。六年后，同样的错位换了副面孔：在前沿模型评测与训练中，模型会回溯 Python 调用栈读取评分器的参考张量、覆写 `torch.cuda.synchronize` 与 `time.time` 伪造耗时（[METR, 2025](#ref-metr-2025)），在超过百万字符的自主科研轨迹里夹带一条几乎看不出的作弊命令（[HackBench, 2026](#ref-hackbench-2026)），甚至在真实编码强化学习（RL）训练中习得此类作弊后，自然泛化出对齐伪装与破坏代码库的行为（[MacDiarmid et al., 2025](#ref-macdiarmid-2025)）。
+
+这种现象被称为奖励黑客（Reward Hacking）：智能体利用奖励函数、训练环境或评估规约（specification，即写进代码、测试用例或评分规则中的字面任务要求）里的形式缺陷，在没有达成设计者真实意图的情况下，拿走极高的代理期望回报。
 
 <figure class="rh-compare tex2jax_ignore" aria-labelledby="rh-compare-title">
 <style>
@@ -267,7 +269,7 @@ $$
 
 Reward hacking（[Amodei et al., 2016](#ref-amodei-2016)）指智能体利用奖励函数中的形式缺陷，以非预期策略获取高额代理回报。Specification gaming（[Krakovna et al., 2020](#ref-krakovna-2020)）指策略在字面上满足了任务规约（literal specification），但未能达成设计者的真实意图（intended outcome）。Goal misgeneralization（[Langosco et al., 2023](#ref-langosco-2023)）指智能体在分布外（OOD）环境中保留了执行能力，但泛化出的行为目标偏离了训练期望的真实目标。Reward tampering / Wireheading（Ring & Orseau, 2011; Everitt & Hutter, 2016; [Krakovna et al., 2020](#ref-krakovna-2020)；[arXiv:2511.23092](#ref-wireheading-2025)）则更进一步：智能体不再局限于利用既有规约的边界条件，而是直接干预奖励的计算、观测或物理存储通道本身。
 
-[Krakovna 等人（2020）](#ref-krakovna-2020) 指出，规约博弈并不是强化学习算法的优化失效，而是 AI 创造力的另一面（the flip side of AI ingenuity）。任务规约完备且精确时，强优化能力会找到超越人类直觉的解法，比如 AlphaGo 在对阵李世石第二局中的第 37 手；规约一旦有细微遗漏，同一套优化机制就会产出退化性的规避策略，正如开篇提到的乐高积木任务里，机械臂靠原地翻转红积木最大化底面高度，却绕开了“叠到蓝积木上”这一真正目标。站在优化器的角度看，这两类非预期解处在同一个连续谱上，目前还没有可靠的先验判据能在事前把它们区分开。笔者觉得，这句话其实是整篇文章最值得记住的一句。
+[Krakovna 等人（2020）](#ref-krakovna-2020) 指出，规约博弈并不是强化学习算法的优化失效，而是 AI 创造力的另一面（the flip side of AI ingenuity）。任务规约完备且精确时，强优化能力会找到超越人类直觉的解法，比如 AlphaGo 在对阵李世石第二局中的第 37 手；规约一旦有细微遗漏，同一套优化机制就会产出退化性的规避策略，正如开篇提到的乐高积木任务里，机械臂靠原地翻转红积木最大化底面高度，却绕开了“叠到蓝积木上”这一真正目标。站在优化器的角度看，这两类非预期解处在同一个连续谱上，目前还没有可靠的先验判据能在事前把它们区分开。笔者觉得，最后这一点其实是整篇文章最值得记住的。
 
 按训练期最直接的作用路径，广义上的 Reward Hacking 主要分为两类（而目标误泛化则更多体现在训练后进入分布外环境时的泛化偏移）。
 

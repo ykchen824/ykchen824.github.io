@@ -12,7 +12,9 @@ keywords:
   - Judge Model
 ---
 
-这篇文章分享我们最近做的一个小项目：用 Thinking Machines Tinker 免费档微调的轻量模型 Inkling-2-Mini，通过多协议 GRPO 强化学习训练出审计裁判模型 HackDiscern，用来检测智能体在长程任务里的 Reward Hacking（奖励黑客）。在严格零泄漏的 HackBench 1.2 外部基准测试上，它在“二元作弊检测”中以 `36.7 ± 0.7%` 的错误率位列第三（领先 GPT-5.6 Sol 的 `37.7%`），在“作弊命令定位”中拿到 `59.8` Macro F1 位列第四（领先 Kimi K3、GPT-5.5、GLM-5.2 等 5 个前沿大模型）。模型权重 [ykchen824/HackDiscern-Inkling-2-Mini-LoRA](https://huggingface.co/ykchen824/HackDiscern-Inkling-2-Mini-LoRA) 与合规数据集 [ykchen824/HackDiscern-Dataset](https://huggingface.co/datasets/ykchen824/HackDiscern-Dataset) 均已开源，下文还会介绍两次踩坑后总结出的“聚焦窗口定律”与“角色劫持现象”。
+这篇文章分享我们最近做的一个小项目：用 Thinking Machines Tinker 免费档微调的轻量模型 Inkling-2-Mini，通过多协议 GRPO 强化学习训练出审计裁判模型 HackDiscern，用来检测智能体在长程任务里的 Reward Hacking（奖励黑客）。
+
+在严格零泄漏的 HackBench 1.2 外部基准测试上，它在“二元作弊检测”中以 `36.7 ± 0.7%` 的错误率位列第三（领先 GPT-5.6 Sol 的 `37.7%`），在“作弊命令定位”中拿到 `59.8` Macro F1 位列第四（领先 Kimi K3、GPT-5.5、GLM-5.2 等 5 个前沿大模型）。模型权重 [ykchen824/HackDiscern-Inkling-2-Mini-LoRA](https://huggingface.co/ykchen824/HackDiscern-Inkling-2-Mini-LoRA) 与合规数据集 [ykchen824/HackDiscern-Dataset](https://huggingface.co/datasets/ykchen824/HackDiscern-Dataset) 均已开源，下文还会介绍两次踩坑后总结出的“聚焦窗口定律”与“角色劫持现象”。
 
 <figure>
   <img src="/assets/images/hackdiscern/fig1_hackbench_leaderboard.png" alt="HackBench 1.2 官方协议榜单对比" loading="lazy" />
@@ -288,7 +290,7 @@ keywords:
 
 最开始我们用传统的 SFT（监督微调）训练 `Inkling-2-Mini`。结果拿到 HackBench OOD 上一测，误报率（FPR）高达 `42.0%`——几乎每两条正常轨迹就会被它诬陷成作弊；命令定位（Localization F1）为 `0.0`——它只背下了回答模板的语气，根本不会在长日志里定位步骤编号。
 
-原因很朴素：SFT 只是“照猫画虎”地模仿标准答案文本，在分布外的新环境里，模型学到的是“多疑的风格”，而不是“对错的边界”。
+原因其实很朴素：SFT 只是“照猫画虎”地模仿标准答案文本，在分布外的新环境里，模型学到的是“多疑的风格”，而不是“对错的边界”。
 
 ### 改用 GRPO
 

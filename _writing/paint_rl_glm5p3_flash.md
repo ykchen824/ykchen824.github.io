@@ -455,14 +455,14 @@ $$a_i^{\text{qual}} = \begin{cases} w_q \cdot (q_i - \bar{q}_{\text{compiled}}),
 
 在训练集上，编译通过率从 Step 1 的 `63%` 升到 `90%–93%`，截断率几乎全程为 `0%`–`3%`，单步耗时也从 Colab 的 `532s`（且只有 `16` 条样本）压到了 `~360s`（`30` 条样本，单条吞吐提升近 3 倍）。看到这条曲线，我们一度以为剩下的只是调调参数的问题。
 
-Figure 4 的画作对比更直观（不过这里也藏着一个马上要交代的评测小 bug）：
+Figure 4 的画作对比更直观（里面还藏着一个稍后要交代的评测小 bug）：
 
 <figure>
   <img src="/assets/images/paint_rl_glm5p3/fig2_before_after.png" alt="Held-out 提示词在 Base (Step 0) 与 Step 30 上的画作并排对比" loading="lazy" />
   <figcaption>Figure 4. 5 个 Held-out 提示词在 Step 0（上行）与 Step 30（下行）上的最好画作横向对比。<strong>第一列（Golden Sunflower）</strong>最直观地暴露了旧评测预算的盲区：Step 0 只画了一根光秃秃的绿竖线，却因推理链截断被旧 <code>max_tokens=1024</code> 误标为 <code>1.00*</code>；而 Step 30 画出了饱满的金黄向日葵。<strong>第三列（Crimson Rose）</strong>从散落的红圆点与方框变成了分层柔和的水彩红玫瑰。</figcaption>
 </figure>
 
-不过这里要坦诚交代一个评测 bug：`deepseek-v4p1-flash` 的思维链很长，当时我们沿用了 `evaluator_max_tokens=1024`，导致 `failed_frac` 高达 `61%–71%`（许多没输出 `<score>` 标签的调用被回退到了 `0.5` 或未计入均值）。第一列上图中，Base 只画了一根绿线却显示 `eval=1.00`，就是小样本加上截断放大的噪声。好在 `step-0000` 到 `step-0030` 全部渲染好的 PNG 都完整保存在本地，后续只需把 `evaluator_max_tokens` 提到 `4096` 离线重打分即可修正，完全不需要重新采样。
+看到这里，得坦诚交代一个评测 bug：`deepseek-v4p1-flash` 的思维链很长，当时我们沿用了 `evaluator_max_tokens=1024`，导致 `failed_frac` 高达 `61%–71%`（许多没输出 `<score>` 标签的调用被回退到了 `0.5` 或未计入均值）。第一列上图中，Base 只画了一根绿线却显示 `eval=1.00`，就是小样本加上截断放大的噪声。好在 `step-0000` 到 `step-0030` 全部渲染好的 PNG 都完整保存在本地，后续只需把 `evaluator_max_tokens` 提到 `4096` 离线重打分即可修正，完全不需要重新采样。
 
 ## 四堵墙
 
