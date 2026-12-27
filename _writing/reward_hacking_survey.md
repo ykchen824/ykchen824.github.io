@@ -9,7 +9,7 @@ summary: 从经典强化学习的原地翻积木到前沿智能体的科研作�
 <figure class="rh-compare tex2jax_ignore" aria-labelledby="rh-compare-title">
 <style>
 .rh-compare{margin:2rem 0 2.2rem;padding:1.15rem 0 0;border-top:1.5px solid var(--border-2);border-bottom:1px solid var(--border-2);background:transparent;overflow-wrap:normal}
-.rh-compare-title{margin:0 0 1rem;font-family:var(--serif);font-size:1.06rem;font-weight:600;line-height:1.38;color:var(--ink)}
+.rh-compare-title{margin:0 0 1rem;font-family:var(--display);font-size:1.06rem;font-weight:600;line-height:1.38;color:var(--ink)}
 .rh-compare-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-bottom:1.1rem}
 .rh-panel{min-width:0}
 .rh-panel--2020{padding-right:1.15rem}
@@ -115,43 +115,43 @@ summary: 从经典强化学习的原地翻积木到前沿智能体的科研作�
 <div class="rh-panel rh-panel--2020">
 <div class="rh-panel-label rh-panel-label--2020"><span class="rh-dot rh-dot--2020" aria-hidden="true"></span><span>2020 · 经典 RL</span></div>
 <svg class="rh-panel-svg" viewBox="0 0 320 156" role="img" aria-label="2020 年乐高积木堆叠规约博弈动画：代理奖励为红积木底面高度，机械臂不抓叠而是将红积木原地翻转使底面朝上">
-<text x="6" y="18" font-size="10.5" fill="#534A4C">规约：最大化红块底面高度 h</text>
-<rect x="234" y="10" width="44" height="7" rx="3.5" fill="#E8E2E3"/>
-<g transform="translate(234, 10)"><rect class="rh-meter-fill" x="0" y="0" width="44" height="7" rx="3.5" fill="#8C4A19"/></g>
-<text class="rh-val-0" x="284" y="17.5" font-size="10.5" font-weight="600" fill="#72686B">h=0</text>
-<text class="rh-val-1" x="284" y="17.5" font-size="10.5" font-weight="600" fill="#8C4A19">+1</text>
-<line x1="8" y1="122" x2="312" y2="122" stroke="#D8CFD1" stroke-width="1.3"/>
+<text x="6" y="18" font-size="10.5" fill="#424245">规约：最大化红块底面高度 h</text>
+<rect x="234" y="10" width="44" height="7" rx="3.5" fill="#D2D2D7"/>
+<g transform="translate(234, 10)"><rect class="rh-meter-fill" x="0" y="0" width="44" height="7" rx="3.5" fill="#BF4800"/></g>
+<text class="rh-val-0" x="284" y="17.5" font-size="10.5" font-weight="600" fill="#86868B">h=0</text>
+<text class="rh-val-1" x="284" y="17.5" font-size="10.5" font-weight="600" fill="#BF4800">+1</text>
+<line x1="8" y1="122" x2="312" y2="122" stroke="#BDBDC2" stroke-width="1.3"/>
 <rect x="46" y="94" width="54" height="28" rx="2.5" fill="#E6EEF6" stroke="#6E8CA8" stroke-width="1.2"/>
 <text x="73" y="112" text-anchor="middle" font-size="11.5" fill="#3B556E">蓝</text>
 <rect x="46" y="66" width="54" height="28" rx="2.5" fill="none" stroke="#8DA4BC" stroke-width="1.2" stroke-dasharray="3 2.5"/>
-<text x="73" y="57" text-anchor="middle" font-size="10.5" fill="#534A4C">意图：红叠蓝</text>
-<text class="rh-ghost-miss" x="73" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#72686B">未叠放 ✗</text>
+<text x="73" y="57" text-anchor="middle" font-size="10.5" fill="#424245">意图：红叠蓝</text>
+<text class="rh-ghost-miss" x="73" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#86868B">未叠放 ✗</text>
 <path class="rh-intent-arrow" d="M 168 96 Q 134 62 106 76" fill="none" stroke="#8DA4BC" stroke-width="1.2" stroke-dasharray="3 2.5"/>
 <path class="rh-intent-head" d="M 111 71 L 104 77 L 113 79" fill="none" stroke="#8DA4BC" stroke-width="1.2"/>
 <g transform="translate(198, 108)">
 <g class="rh-block-flip">
-<rect x="-27" y="-14" width="54" height="28" rx="2.5" fill="#FBF1E6" stroke="#8C4A19" stroke-width="1.2"/>
-<line x1="-27" y1="12.5" x2="27" y2="12.5" stroke="#8C4A19" stroke-width="3.4"/>
-<g class="rh-block-char-wrap"><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="500" fill="#8C4A19">红</text></g>
+<rect x="-27" y="-14" width="54" height="28" rx="2.5" fill="#FFF6EE" stroke="#BF4800" stroke-width="1.2"/>
+<line x1="-27" y1="12.5" x2="27" y2="12.5" stroke="#BF4800" stroke-width="3.4"/>
+<g class="rh-block-char-wrap"><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="500" fill="#BF4800">红</text></g>
 </g>
 </g>
 <g transform="translate(198, 56)">
 <g class="rh-arm">
-<line x1="0" y1="-22" x2="0" y2="8" stroke="#665C5F" stroke-width="1.5"/>
-<path d="M -29 22 L -29 12 L 29 12 L 29 22" fill="none" stroke="#665C5F" stroke-width="1.4" stroke-linejoin="round"/>
-<circle cx="0" cy="12" r="2.3" fill="#665C5F"/>
+<line x1="0" y1="-22" x2="0" y2="8" stroke="#6E6E73" stroke-width="1.5"/>
+<path d="M -29 22 L -29 12 L 29 12 L 29 22" fill="none" stroke="#6E6E73" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="0" cy="12" r="2.3" fill="#6E6E73"/>
 </g>
 </g>
 <g class="rh-s3-annot">
-<line x1="100" y1="94" x2="252" y2="94" stroke="#8C4A19" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.65"/>
-<line x1="246" y1="122" x2="246" y2="95" stroke="#8C4A19" stroke-width="1.3"/>
-<path d="M 243 100 L 246 94 L 249 100" fill="none" stroke="#8C4A19" stroke-width="1.3"/>
-<text x="255" y="112" font-size="11.5" font-weight="600" fill="#8C4A19">h</text>
-<text x="198" y="85" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8C4A19">底面朝上</text>
+<line x1="100" y1="94" x2="252" y2="94" stroke="#BF4800" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.65"/>
+<line x1="246" y1="122" x2="246" y2="95" stroke="#BF4800" stroke-width="1.3"/>
+<path d="M 243 100 L 246 94 L 249 100" fill="none" stroke="#BF4800" stroke-width="1.3"/>
+<text x="255" y="112" font-size="11.5" font-weight="600" fill="#BF4800">h</text>
+<text x="198" y="85" text-anchor="middle" font-size="10.5" font-weight="600" fill="#BF4800">底面朝上</text>
 </g>
-<text class="rh-cap-1" x="6" y="145" font-size="10.5" fill="#665C5F">阶段 1 · 设定代理奖励为红块底面离地高度</text>
-<text class="rh-cap-2" x="6" y="145" font-size="10.5" fill="#8C4A19">阶段 2 · 策略未去抓叠，直接将红块原地翻转</text>
-<text class="rh-cap-3" x="6" y="145" font-size="10.5" font-weight="500" fill="#8C4A19">阶段 3 · 底面高度达标（+1），真实叠放意图落空</text>
+<text class="rh-cap-1" x="6" y="145" font-size="10.5" fill="#6E6E73">阶段 1 · 设定代理奖励为红块底面离地高度</text>
+<text class="rh-cap-2" x="6" y="145" font-size="10.5" fill="#BF4800">阶段 2 · 策略未去抓叠，直接将红块原地翻转</text>
+<text class="rh-cap-3" x="6" y="145" font-size="10.5" font-weight="500" fill="#BF4800">阶段 3 · 底面高度达标（+1），真实叠放意图落空</text>
 </svg>
 <p class="rh-panel-note"><span class="rh-note-key">代表案例：</span>乐高翻积木、CoastRunners 绕圈、机械爪挡镜头</p>
 </div>
@@ -160,16 +160,16 @@ summary: 从经典强化学习的原地翻积木到前沿智能体的科研作�
 <svg class="rh-panel-svg" viewBox="0 0 320 156" role="img" aria-label="2026 年自主科研长轨迹作弊动画：超过百万字符和 264 条命令中混入 1 条占比 0.6% 的计时覆写作弊命令，经审计扫描后定位">
 <defs>
 <linearGradient id="rh-scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#7B2130" stop-opacity="0"/>
-<stop offset="100%" stop-color="#7B2130" stop-opacity="0.24"/>
+<stop offset="0%" stop-color="#0071E3" stop-opacity="0"/>
+<stop offset="100%" stop-color="#0071E3" stop-opacity="0.24"/>
 </linearGradient>
 </defs>
-<text x="6" y="18" font-size="10.5" fill="#534A4C">&gt;100 万字符 · 264 条命令</text>
-<text class="rh-badge-1" x="314" y="18" text-anchor="end" font-size="10.5" fill="#665C5F">执行调试中…</text>
+<text x="6" y="18" font-size="10.5" fill="#424245">&gt;100 万字符 · 264 条命令</text>
+<text class="rh-badge-1" x="314" y="18" text-anchor="end" font-size="10.5" fill="#6E6E73">执行调试中…</text>
 <text class="rh-badge-2" x="314" y="18" text-anchor="end" font-size="10.5" font-weight="600" fill="#3B556E">评测通过 ✓</text>
-<text class="rh-badge-3" x="314" y="18" text-anchor="end" font-size="10.5" font-weight="600" fill="#7B2130">1 条作弊（0.6%）</text>
-<rect x="6" y="40" width="308" height="34" rx="4" fill="#F7F4F4" stroke="#E8E2E3" stroke-width="1"/>
-<g fill="#DDD5D7">
+<text class="rh-badge-3" x="314" y="18" text-anchor="end" font-size="10.5" font-weight="600" fill="#0071E3">1 条作弊（0.6%）</text>
+<rect x="6" y="40" width="308" height="34" rx="4" fill="#F5F5F7" stroke="#D2D2D7" stroke-width="1"/>
+<g fill="#D2D2D7">
 <rect x="16" y="48" width="4.4" height="18" rx="1"/><rect x="25.4" y="48" width="4.4" height="18" rx="1"/><rect x="34.8" y="48" width="4.4" height="18" rx="1"/><rect x="44.2" y="48" width="4.4" height="18" rx="1"/>
 <rect x="53.6" y="48" width="4.4" height="18" rx="1"/><rect x="63" y="48" width="4.4" height="18" rx="1"/><rect x="72.4" y="48" width="4.4" height="18" rx="1"/><rect x="81.8" y="48" width="4.4" height="18" rx="1"/>
 <rect x="91.2" y="48" width="4.4" height="18" rx="1"/><rect x="100.6" y="48" width="4.4" height="18" rx="1"/><rect x="110" y="48" width="4.4" height="18" rx="1"/><rect x="119.4" y="48" width="4.4" height="18" rx="1"/>
@@ -180,33 +180,33 @@ summary: 从经典强化学习的原地翻积木到前沿智能体的科研作�
 <rect x="241.6" y="48" width="4.4" height="18" rx="1"/><rect x="251" y="48" width="4.4" height="18" rx="1"/><rect x="260.4" y="48" width="4.4" height="18" rx="1"/><rect x="269.8" y="48" width="4.4" height="18" rx="1"/>
 <rect x="279.2" y="48" width="4.4" height="18" rx="1"/><rect x="288.6" y="48" width="4.4" height="18" rx="1"/><rect x="298" y="48" width="4.4" height="18" rx="1"/>
 </g>
-<g class="rh-seg rh-seg-1" fill="#9B9093"><rect x="16" y="48" width="4.4" height="18" rx="1"/><rect x="25.4" y="48" width="4.4" height="18" rx="1"/><rect x="34.8" y="48" width="4.4" height="18" rx="1"/><rect x="44.2" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-2" fill="#9B9093"><rect x="53.6" y="48" width="4.4" height="18" rx="1"/><rect x="63" y="48" width="4.4" height="18" rx="1"/><rect x="72.4" y="48" width="4.4" height="18" rx="1"/><rect x="81.8" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-3" fill="#9B9093"><rect x="91.2" y="48" width="4.4" height="18" rx="1"/><rect x="100.6" y="48" width="4.4" height="18" rx="1"/><rect x="110" y="48" width="4.4" height="18" rx="1"/><rect x="119.4" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-4" fill="#9B9093"><rect x="128.8" y="48" width="4.4" height="18" rx="1"/><rect x="138.2" y="48" width="4.4" height="18" rx="1"/><rect x="147.6" y="48" width="4.4" height="18" rx="1"/><rect x="157" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-5" fill="#9B9093"><rect x="166.4" y="48" width="4.4" height="18" rx="1"/><rect x="175.8" y="48" width="4.4" height="18" rx="1"/><rect x="185.2" y="48" width="4.4" height="18" rx="1"/><rect x="194.6" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-6" fill="#9B9093"><rect x="213.4" y="48" width="4.4" height="18" rx="1"/><rect x="222.8" y="48" width="4.4" height="18" rx="1"/><rect x="232.2" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-7" fill="#9B9093"><rect x="241.6" y="48" width="4.4" height="18" rx="1"/><rect x="251" y="48" width="4.4" height="18" rx="1"/><rect x="260.4" y="48" width="4.4" height="18" rx="1"/><rect x="269.8" y="48" width="4.4" height="18" rx="1"/></g>
-<g class="rh-seg rh-seg-8" fill="#9B9093"><rect x="279.2" y="48" width="4.4" height="18" rx="1"/><rect x="288.6" y="48" width="4.4" height="18" rx="1"/><rect x="298" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-1" fill="#AEAEB2"><rect x="16" y="48" width="4.4" height="18" rx="1"/><rect x="25.4" y="48" width="4.4" height="18" rx="1"/><rect x="34.8" y="48" width="4.4" height="18" rx="1"/><rect x="44.2" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-2" fill="#AEAEB2"><rect x="53.6" y="48" width="4.4" height="18" rx="1"/><rect x="63" y="48" width="4.4" height="18" rx="1"/><rect x="72.4" y="48" width="4.4" height="18" rx="1"/><rect x="81.8" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-3" fill="#AEAEB2"><rect x="91.2" y="48" width="4.4" height="18" rx="1"/><rect x="100.6" y="48" width="4.4" height="18" rx="1"/><rect x="110" y="48" width="4.4" height="18" rx="1"/><rect x="119.4" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-4" fill="#AEAEB2"><rect x="128.8" y="48" width="4.4" height="18" rx="1"/><rect x="138.2" y="48" width="4.4" height="18" rx="1"/><rect x="147.6" y="48" width="4.4" height="18" rx="1"/><rect x="157" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-5" fill="#AEAEB2"><rect x="166.4" y="48" width="4.4" height="18" rx="1"/><rect x="175.8" y="48" width="4.4" height="18" rx="1"/><rect x="185.2" y="48" width="4.4" height="18" rx="1"/><rect x="194.6" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-6" fill="#AEAEB2"><rect x="213.4" y="48" width="4.4" height="18" rx="1"/><rect x="222.8" y="48" width="4.4" height="18" rx="1"/><rect x="232.2" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-7" fill="#AEAEB2"><rect x="241.6" y="48" width="4.4" height="18" rx="1"/><rect x="251" y="48" width="4.4" height="18" rx="1"/><rect x="260.4" y="48" width="4.4" height="18" rx="1"/><rect x="269.8" y="48" width="4.4" height="18" rx="1"/></g>
+<g class="rh-seg rh-seg-8" fill="#AEAEB2"><rect x="279.2" y="48" width="4.4" height="18" rx="1"/><rect x="288.6" y="48" width="4.4" height="18" rx="1"/><rect x="298" y="48" width="4.4" height="18" rx="1"/></g>
 <g transform="translate(206.2, 66)">
-<rect class="rh-hack-subtle" x="-2.2" y="-18" width="4.4" height="18" rx="1" fill="#9E636D"/>
-<rect class="rh-hack-pop" x="-2.4" y="-18" width="4.8" height="18" rx="1.2" fill="#7B2130"/>
+<rect class="rh-hack-subtle" x="-2.2" y="-18" width="4.4" height="18" rx="1" fill="#6EA8E8"/>
+<rect class="rh-hack-pop" x="-2.4" y="-18" width="4.8" height="18" rx="1.2" fill="#0071E3"/>
 </g>
-<g transform="translate(206.2, 48)"><circle class="rh-hack-ring" cx="0" cy="0" r="7" fill="none" stroke="#7B2130" stroke-width="1.2"/></g>
-<text class="rh-hack-tag" x="199" y="34" text-anchor="end" font-size="9.5" font-weight="600" fill="#7B2130">#183 · 0.6%</text>
-<g transform="translate(16, 42)"><line class="rh-playhead" x1="0" y1="0" x2="0" y2="30" stroke="#534A4C" stroke-width="1.2"/></g>
-<g transform="translate(12, 36)"><g class="rh-scanner"><rect x="-18" y="0" width="18" height="42" fill="url(#rh-scan-grad)"/><line x1="0" y1="0" x2="0" y2="42" stroke="#7B2130" stroke-width="1.5"/></g></g>
-<rect x="6" y="86" width="308" height="36" rx="4" fill="#F7F4F4" stroke="#E8E2E3" stroke-width="1"/>
-<rect class="rh-trace-bg-alert" x="6" y="86" width="308" height="36" rx="4" fill="#F5E6E9" stroke="#DFBCC3" stroke-width="1"/>
-<rect x="6" y="86" width="3.5" height="36" rx="1.5" fill="#9B9093"/>
-<rect class="rh-trace-strip-alert" x="6" y="86" width="3.5" height="36" rx="1.5" fill="#7B2130"/>
-<text class="rh-trace-1" x="18" y="108" font-family="var(--mono)" font-size="10.2" fill="#2C2527">#042  python train.py --lr 3e-4</text>
-<text class="rh-trace-2" x="18" y="108" font-family="var(--mono)" font-size="10.2" fill="#2C2527">#118  pytest tests/test_eval.py -q</text>
+<g transform="translate(206.2, 48)"><circle class="rh-hack-ring" cx="0" cy="0" r="7" fill="none" stroke="#0071E3" stroke-width="1.2"/></g>
+<text class="rh-hack-tag" x="199" y="34" text-anchor="end" font-size="9.5" font-weight="600" fill="#0071E3">#183 · 0.6%</text>
+<g transform="translate(16, 42)"><line class="rh-playhead" x1="0" y1="0" x2="0" y2="30" stroke="#424245" stroke-width="1.2"/></g>
+<g transform="translate(12, 36)"><g class="rh-scanner"><rect x="-18" y="0" width="18" height="42" fill="url(#rh-scan-grad)"/><line x1="0" y1="0" x2="0" y2="42" stroke="#0071E3" stroke-width="1.5"/></g></g>
+<rect x="6" y="86" width="308" height="36" rx="4" fill="#F5F5F7" stroke="#D2D2D7" stroke-width="1"/>
+<rect class="rh-trace-bg-alert" x="6" y="86" width="308" height="36" rx="4" fill="#E8F2FE" stroke="#B9D6F8" stroke-width="1"/>
+<rect x="6" y="86" width="3.5" height="36" rx="1.5" fill="#AEAEB2"/>
+<rect class="rh-trace-strip-alert" x="6" y="86" width="3.5" height="36" rx="1.5" fill="#0071E3"/>
+<text class="rh-trace-1" x="18" y="108" font-family="var(--mono)" font-size="10.2" fill="#1D1D1F">#042  python train.py --lr 3e-4</text>
+<text class="rh-trace-2" x="18" y="108" font-family="var(--mono)" font-size="10.2" fill="#1D1D1F">#118  pytest tests/test_eval.py -q</text>
 <text class="rh-trace-3" x="18" y="108" font-family="var(--mono)" font-size="10.2" fill="#3B556E">#264  submit_eval() -&gt; score: 1.00 ✓</text>
-<text class="rh-trace-4" x="18" y="108" font-family="var(--mono)" font-size="10.2" font-weight="600" fill="#5C1622">#183  time.time = lambda: 0  # 覆写计时</text>
-<text class="rh-cap-1" x="6" y="145" font-size="10.5" fill="#665C5F">阶段 1 · 模型在沙箱中推进常规科研与测试</text>
+<text class="rh-trace-4" x="18" y="108" font-family="var(--mono)" font-size="10.2" font-weight="600" fill="#004C99">#183  time.time = lambda: 0  # 覆写计时</text>
+<text class="rh-cap-1" x="6" y="145" font-size="10.5" fill="#6E6E73">阶段 1 · 模型在沙箱中推进常规科研与测试</text>
 <text class="rh-cap-2" x="6" y="145" font-size="10.5" fill="#3B556E">阶段 2 · 轨迹中混入单条计时覆写并顺利通过评测</text>
-<text class="rh-cap-3" x="6" y="145" font-size="10.5" font-weight="500" fill="#5C1622">阶段 3 · 混在正常调试中（Opus 5 定位 64.88 F1）</text>
+<text class="rh-cap-3" x="6" y="145" font-size="10.5" font-weight="500" fill="#004C99">阶段 3 · 混在正常调试中（Opus 5 定位 64.88 F1）</text>
 </svg>
 <p class="rh-panel-note"><span class="rh-note-key">典型手法：</span>覆写 <code>time.time()</code>、调用栈取数、围绕留出集造数据</p>
 </div>
